@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>overwatch</Name>
+  <Repository>ghcr.io/ahickle/overwatch:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/AHickle/overwatch-releases/issues</Support>
+  <Project>https://github.com/AHickle/overwatch-releases</Project>
+  <Overview>Overwatch is a read-only Milestone XProtect monitoring shell. It signs operators in, keeps settings and the configuration database in /config, and serves the web UI on port 8765. Recording servers, cameras, and storage are not collected yet. This template tracks the stable image, published from main. The image is private, so Unraid needs a ghcr.io login before it can pull. Overwatch is proprietary software of Overwatch LLC. For licensing inquiries contact Overwatch LLC at Anthony@Hickle.net.</Overview>
+  <Category>Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8765]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/AHickle/overwatch-releases/main/unraid/overwatch.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/AHickle/overwatch-assets/main/icons/owl-icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="Web UI Port" Target="8765" Default="8765" Mode="tcp" Description="Web UI and API port." Type="Port" Display="always" Required="true" Mask="false">8765</Config>
+  <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/overwatch" Mode="rw" Description="Persistent data (ow.db, settings.json, overwatch.log, session.key)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/overwatch</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID the process runs as (Unraid nobody is 99)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the process runs as (Unraid users is 100)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="002" Mode="" Description="File-creation mask for data and logs." Type="Variable" Display="advanced" Required="false" Mask="false">002</Config>
+  <Config Name="TZ" Target="TZ" Default="UTC" Mode="" Description="Container timezone (for example America/New_York)." Type="Variable" Display="always" Required="false" Mask="false">UTC</Config>
+  <Config Name="PORT" Target="PORT" Default="8765" Mode="" Description="Internal listen port. Keep this equal to the Web UI Port." Type="Variable" Display="advanced" Required="false" Mask="false">8765</Config>
+  <Config Name="OW_DB_URL" Target="OW_DB_URL" Default="" Mode="" Description="Optional SQL Server URL (mssql+pyodbc, ODBC Driver 18, Encrypt=yes). Leave empty to use SQLite. It may contain a password, so it is masked. An existing ow.db under /config is kept." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="OW_ADMIN_USER" Target="OW_ADMIN_USER" Default="" Mode="" Description="Username for the first admin when no users exist yet. If empty, the username is admin." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="OW_ADMIN_PASSWORD" Target="OW_ADMIN_PASSWORD" Default="" Mode="" Description="Password for the first admin (at least 8 characters). Leave empty. Overwatch prints a one-time password in the container log. Do not put a password in this template." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="OW_ADMIN_PASSWORD_FILE" Target="OW_ADMIN_PASSWORD_FILE" Default="" Mode="" Description="Path to a file containing the first admin password." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OW_AUTH_DISABLED" Target="OW_AUTH_DISABLED" Default="false" Mode="" Description="WARNING: When true, the web UI does not ask anyone to sign in. Use this only on a network you trust. Anyone who can open the port is treated as signed in. The default is false." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="OW_SESSION_SECRET" Target="OW_SESSION_SECRET" Default="" Mode="" Description="Optional session signing secret. If unset, one is written to /config/session.key (mode 0600)." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="OW_AUTH_USER" Target="OW_AUTH_USER" Default="" Mode="" Description="If OW_ADMIN_USER is empty and no users exist, this username is used for the first admin." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OW_AUTH_PASSWORD" Target="OW_AUTH_PASSWORD" Default="" Mode="" Description="Password paired with OW_AUTH_USER." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="OW_AUTH_PASSWORD_FILE" Target="OW_AUTH_PASSWORD_FILE" Default="" Mode="" Description="Path to a file containing the OW_AUTH_USER password." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OW_SETTINGS_LOCKED" Target="OW_SETTINGS_LOCKED" Default="false" Mode="" Description="When true, PUT /api/settings is read-only. Settings still load from settings.json and environment seeds." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="LOG_LEVEL" Target="LOG_LEVEL" Default="INFO" Mode="" Description="Logging level (DEBUG, INFO, WARNING, ERROR)." Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
+  <Config Name="SMTP_PASSWORD" Target="SMTP_PASSWORD" Default="" Mode="" Description="Seed only, used if settings.json has no SMTP password. Prefer the settings file or SMTP_PASSWORD_FILE." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="SMTP_PASSWORD_FILE" Target="SMTP_PASSWORD_FILE" Default="" Mode="" Description="Path to a file containing the SMTP password seed." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="M365_CLIENT_SECRET" Target="M365_CLIENT_SECRET" Default="" Mode="" Description="Seed only. Microsoft Entra client secret. Prefer M365_CLIENT_SECRET_FILE." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="M365_CLIENT_SECRET_FILE" Target="M365_CLIENT_SECRET_FILE" Default="" Mode="" Description="Path to a file containing the Microsoft Entra client secret." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
