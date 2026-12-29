@@ -11,7 +11,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/AHickle/overwatch-releases/issues</Support>
   <Project>https://github.com/AHickle/overwatch-releases</Project>
-  <Overview>Overwatch VMS is a read-only Milestone XProtect monitoring shell. It signs operators in, keeps settings and the configuration database in /config, and serves the web UI on port 8765. Recording servers, cameras, and storage are not collected yet. This template tracks the stable image, published from main. The image is private, so Unraid needs a ghcr.io login before it can pull. Overwatch VMS is proprietary software of Overwatch LLC. For licensing inquiries contact Overwatch LLC at Anthony@Hickle.net. The default appdata path below is for a new install. An existing container keeps the path already mapped in Unraid and is not moved.</Overview>
+  <Overview>Overwatch VMS is a read-only Milestone XProtect monitoring app. It signs operators in, keeps settings and the configuration database in /config, and serves the web UI on port 8765. Recording servers, cameras, and storage are collected from the management server. This template tracks the stable image, published from main. The image is private, so Unraid needs a ghcr.io login before it can pull. Overwatch VMS is proprietary software of Overwatch LLC. For licensing inquiries contact Overwatch LLC at Anthony@Hickle.net. The default appdata path below is for a new install. An existing container keeps the path already mapped in Unraid and is not moved.</Overview>
   <Category>Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8765]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/AHickle/overwatch-releases/main/unraid/overwatch.xml</TemplateURL>
